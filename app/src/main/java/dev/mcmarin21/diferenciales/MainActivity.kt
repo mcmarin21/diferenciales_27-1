@@ -192,7 +192,7 @@ private fun TarjetaResultado(r: Resultado) {
                 }
             }
             HorizontalDivider()
-            Seccion("Solución complementaria") {
+            Seccion("Solución general") {
                 TextoResultado(r.solucionGeneral)
             }
         }
@@ -214,7 +214,7 @@ private fun Seccion(titulo: String, contenido: @Composable () -> Unit) {
 
 @Composable
 private fun TextoResultado(texto: AnnotatedString) {
-    Text(text = texto, fontSize = 18.sp)
+    Text(text = texto, fontSize = 18.sp, lineHeight = 34.sp)
 }
 
 /* ------------------------------ Lógica ------------------------------ */
