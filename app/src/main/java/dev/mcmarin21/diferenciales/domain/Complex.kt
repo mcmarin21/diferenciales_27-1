@@ -13,4 +13,13 @@ data class Complex(
         r -= b.r;
         i -= b.i;
     }
+
+    override fun equals(other: Any?): Boolean {
+        if( other == this ) return true;
+        return if( other is Complex ){
+            i == other.i && r == other.r
+        } else{
+            false;
+        }
+    }
 }

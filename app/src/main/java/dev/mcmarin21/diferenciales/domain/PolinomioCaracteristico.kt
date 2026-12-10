@@ -26,10 +26,6 @@ class PolinomioCaracteristico (
                 s1,
                 sqrt((-1)*s2) / (2*a)
             ))
-            sol.add(Complex(
-                s1,
-                - ( sqrt((-1) * s2) / (2*a))
-            ))
         }
         return sol;
     }
