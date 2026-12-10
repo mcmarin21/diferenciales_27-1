@@ -51,7 +51,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            MaterialTheme {
+            DiferencialesTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
                     PantallaEcuacion(Modifier.padding(innerPadding))
                 }
@@ -290,7 +290,7 @@ private fun AnnotatedString.Builder.subindice(texto: String) {
 @Preview(showBackground = true)
 @Composable
 private fun PantallaEcuacionPreview() {
-    MaterialTheme {
+    DiferencialesTheme {
         PantallaEcuacion()
     }
 }
