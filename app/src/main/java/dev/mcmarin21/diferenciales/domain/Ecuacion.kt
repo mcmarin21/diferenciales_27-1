@@ -5,6 +5,9 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.style.BaselineShift
 import androidx.compose.ui.text.withStyle
+import java.text.DecimalFormat
+import java.text.DecimalFormatSymbols
+import java.util.Locale
 
 class Ecuacion(
     val a2: Double,
@@ -16,7 +19,7 @@ class Ecuacion(
             return listOf(
                 buildAnnotatedString {
                     append("e")
-                    exponent("${(-1) * (a0 / a1)}x")
+                    exponent("${((-1) * (a0 / a1)).f2()}x")
                 }
             )
         }
@@ -33,22 +36,22 @@ class Ecuacion(
                 listOf(
                     buildAnnotatedString {
                         append("e")
-                        exponent("${raices[0].r}x")
+                        exponent("${raices[0].r.f2()}x")
                     },
                     buildAnnotatedString {
                         append("xe")
-                        exponent("${ raices[1].r }x")
+                        exponent("${raices[1].r.f2()}x")
                     }
                 )
             } else {
                 listOf(
                     buildAnnotatedString {
                         append("e")
-                        exponent("${raices[0].r}x")
+                        exponent("${raices[0].r.f2()}x")
                     },
                     buildAnnotatedString {
                         append("e")
-                        exponent("${ raices[1].r }x")
+                        exponent("${raices[1].r.f2()}x")
                     }
                 )
             }
@@ -56,13 +59,13 @@ class Ecuacion(
             listOf(
                 buildAnnotatedString {
                     append("e")
-                    exponent("${raices[0].r}x")
-                    append("cos(${raices[0].i}x)")
+                    exponent("${raices[0].r.f2()}x")
+                    append("cos(${raices[0].i.f2()}x)")
                 },
                 buildAnnotatedString {
                     append("e")
-                    exponent("${raices[0].r}x")
-                    append("sen(${raices[0].i}x)")
+                    exponent("${raices[0].r.f2()}x")
+                    append("sen(${raices[0].i.f2()}x)")
                 }
             )
         }
@@ -76,5 +79,15 @@ class Ecuacion(
         ) {
             append(text)
         }
+    }
+
+    /** Máximo 2 decimales, sin ceros sobrantes (2, 1.5, 0.33) y sin "-0". */
+    private fun Double.f2(): String {
+        val s = formato.format(this)
+        return if (s == "-0") "0" else s
+    }
+
+    private companion object {
+        val formato = DecimalFormat("0.##", DecimalFormatSymbols(Locale.US))
     }
 }

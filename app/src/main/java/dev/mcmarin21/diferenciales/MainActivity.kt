@@ -44,6 +44,9 @@ import androidx.compose.ui.unit.sp
 import dev.mcmarin21.diferenciales.domain.Ecuacion
 import dev.mcmarin21.diferenciales.domain.PolinomioCaracteristico
 import dev.mcmarin21.diferenciales.ui.theme.DiferencialesTheme
+import java.text.DecimalFormat
+import java.text.DecimalFormatSymbols
+import java.util.Locale
 import kotlin.math.abs
 
 class MainActivity : ComponentActivity() {
@@ -51,6 +54,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
+            // Si tu proyecto tiene un tema propio (p. ej. DiferencialesTheme), úsalo aquí.
             DiferencialesTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
                     PantallaEcuacion(Modifier.padding(innerPadding))
@@ -225,7 +229,9 @@ private fun resolver(a2: Double, a1: Double, a0: Double): Resultado {
         val raices = PolinomioCaracteristico(a2, a1, a0).solve()
         Resultado(
             polinomio = polinomio(listOf(a2 to "m²", a1 to "m", a0 to "")),
-            raices = raices.mapIndexed { i, raiz -> "m${subindiceTexto(i + 1)} = $raiz" },
+            raices = raices.mapIndexed { i, raiz ->
+                "m${subindiceTexto(i + 1)} = ${raizTexto(raiz.r, raiz.i)}"
+            },
             funciones = funciones,
             solucionGeneral = solucionGeneral(funciones)
         )
@@ -253,27 +259,41 @@ private fun solucionGeneral(funciones: List<AnnotatedString>) = buildAnnotatedSt
     }
 }
 
-/** Construye p. ej. "2r² - 3r + 1 = 0", omitiendo términos nulos y coeficientes 1. */
+/** Construye p. ej. "2m² - 3.5m + 1 = 0", omitiendo términos nulos y coeficientes 1. */
 private fun polinomio(terminos: List<Pair<Double, String>>): String {
     val sb = StringBuilder()
-    terminos.filter { it.first != 0.0 }.forEachIndexed { idx, (coef, variable) ->
+    terminos.filter { numero(it.first) != "0" }.forEachIndexed { idx, (coef, variable) ->
         if (idx == 0) {
             if (coef < 0) sb.append("-")
         } else {
             sb.append(if (coef < 0) " - " else " + ")
         }
-        val absoluto = abs(coef)
-        if (absoluto != 1.0 || variable.isEmpty()) sb.append(numero(absoluto))
+        val absoluto = numero(abs(coef))
+        if (absoluto != "1" || variable.isEmpty()) sb.append(absoluto)
         sb.append(variable)
     }
     if (sb.isEmpty()) sb.append("0")
     return sb.append(" = 0").toString()
 }
 
-/** Muestra enteros sin ".0" y evita "-0.0". */
+/** Raíz real o compleja con 2 decimales, p. ej. "-1.5 + 2.24i". */
+private fun raizTexto(r: Double, i: Double): String {
+    val im = numero(abs(i))
+    return when {
+        im == "0" -> numero(r)
+        numero(r) == "0" -> "${if (i < 0) "-" else ""}${im}i"
+        else -> "${numero(r)} ${if (i < 0) "-" else "+"} ${im}i"
+    }
+}
+
+/* ------------------------------ Formato ------------------------------ */
+
+// Máximo 2 decimales, punto como separador y sin ceros sobrantes (2, 1.5, 0.33)
+private val formato = DecimalFormat("0.##", DecimalFormatSymbols(Locale.US))
+
 private fun numero(d: Double): String {
-    val v = if (d == 0.0) 0.0 else d
-    return if (v % 1.0 == 0.0 && abs(v) < 1e15) v.toLong().toString() else v.toString()
+    val s = formato.format(d)
+    return if (s == "-0") "0" else s
 }
 
 private fun subindiceTexto(n: Int): String =
