@@ -16,7 +16,7 @@ class Ecuacion(
             return listOf(
                 buildAnnotatedString {
                     append("e")
-                    exponent("${(-1) * (a0 / a1)}")
+                    exponent("${(-1) * (a0 / a1)}x")
                 }
             )
         }
@@ -33,22 +33,22 @@ class Ecuacion(
                 listOf(
                     buildAnnotatedString {
                         append("e")
-                        exponent(raices[0].r.toString())
+                        exponent("${raices[0].r}x")
                     },
                     buildAnnotatedString {
                         append("xe")
-                        exponent(raices[1].r.toString())
+                        exponent("${ raices[1].r }x")
                     }
                 )
             } else {
                 listOf(
                     buildAnnotatedString {
                         append("e")
-                        exponent(raices[0].r.toString())
+                        exponent("${raices[0].r}x")
                     },
                     buildAnnotatedString {
                         append("e")
-                        exponent(raices[1].r.toString())
+                        exponent("${ raices[1].r }x")
                     }
                 )
             }
@@ -56,12 +56,12 @@ class Ecuacion(
             listOf(
                 buildAnnotatedString {
                     append("e")
-                    exponent(raices[0].r.toString())
+                    exponent("${raices[0].r}x")
                     append("cos(${raices[0].i}x)")
                 },
                 buildAnnotatedString {
                     append("e")
-                    exponent(raices[0].r.toString())
+                    exponent("${raices[0].r}x")
                     append("sen(${raices[0].i})")
                 }
             )
