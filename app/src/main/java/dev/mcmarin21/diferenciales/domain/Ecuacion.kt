@@ -62,7 +62,7 @@ class Ecuacion(
                 buildAnnotatedString {
                     append("e")
                     exponent("${raices[0].r}x")
-                    append("sen(${raices[0].i})")
+                    append("sen(${raices[0].i}x)")
                 }
             )
         }
