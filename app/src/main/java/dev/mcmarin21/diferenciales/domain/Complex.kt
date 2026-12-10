@@ -15,7 +15,7 @@ data class Complex(
     }
 
     override fun equals(other: Any?): Boolean {
-        if( other == this ) return true;
+        if( other === this ) return true;
         return if( other is Complex ){
             i == other.i && r == other.r
         } else{
@@ -30,5 +30,11 @@ data class Complex(
             i < 0.0  -> "$r - ${-i}i"
             else     -> "$r + ${i}i"
         }
+    }
+
+    override fun hashCode(): Int {
+        var result = r.hashCode()
+        result = 31 * result + i.hashCode()
+        return result
     }
 }
