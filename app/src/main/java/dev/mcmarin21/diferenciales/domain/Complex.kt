@@ -22,4 +22,13 @@ data class Complex(
             false;
         }
     }
+
+    override fun toString(): String {
+        return when {
+            i == 0.0 -> "$r"
+            r == 0.0 -> "${i}i"
+            i < 0.0  -> "$r - ${-i}i"
+            else     -> "$r + ${i}i"
+        }
+    }
 }
